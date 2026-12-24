@@ -242,3 +242,18 @@ nav a:hover { color: var(--accent); }
 @media (max-width: 650px) { .blueprint { padding: 30px 20px 40px; border-radius: 22px; margin-bottom: 30px; } .hero-title { font-size: 26vw; } .text-link { padding: 14px 16px; } }
 
 @media (prefers-reduced-motion: reduce) { .text-link:hover>span, .copy-button:hover>span:last-child { transform: none; } }
+
+.icon { width: 1em; height: 1em; display: inline-block; vertical-align: -0.14em; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.nav-brief>span, .text-link>span, .scroll-cue>span, .motion-toggle>span, .feedback>span, .copy-button>span:last-child, .branch-links a>span:last-child { display: inline-flex; align-items: center; justify-content: center; }
+.art-coordinate .icon { width: 11px; height: 11px; vertical-align: -1.5px; }
+.motion-toggle .icon { width: 12px; height: 12px; }
+.control-icon .icon { width: 16px; height: 16px; }
+.feedback .icon { width: 28px; height: 28px; stroke-width: 1.6; }
+.references a span .icon { width: 12px; height: 12px; margin-left: 4px; vertical-align: -2px; }
+.closing-link .icon { width: 42px; height: 42px; stroke-width: 1.5; }
+footer div a .icon { width: 12px; height: 12px; margin-left: 3px; vertical-align: -2px; }
+@media (max-width: 650px) {
+  .control-icon .icon { width: 13px; height: 13px; }
+  .feedback .icon { width: 22px; height: 22px; }
+  .closing-link .icon { width: 24px; height: 24px; }
+}
