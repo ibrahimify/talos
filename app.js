@@ -71,13 +71,15 @@ function updateLoop() {
   const stage = Math.floor(progress * stages.length);
   if (stage !== currentStage) showStage(stage);
 }
+const pauseIcon = '<svg class="icon" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>';
+const playIcon = '<svg class="icon" viewBox="0 0 24 24"><path d="M8 6l10 6-10 6z"/></svg>';
 function syncControls() {
   const running = loopRunning && !motionPaused;
   playButton.setAttribute("aria-pressed", String(running));
   document.getElementById("play-label").textContent = running ? "Pause the loop" : "Play the loop";
-  playButton.querySelector(".control-icon").textContent = running ? "Ⅱ" : "▷";
+  playButton.querySelector(".control-icon").innerHTML = running ? pauseIcon : playIcon;
   globalMotion.setAttribute("aria-pressed", String(motionPaused));
-  globalMotion.innerHTML = motionPaused ? 'RESUME MOTION <span aria-hidden="true">▷</span>' : 'PAUSE MOTION <span aria-hidden="true">Ⅱ</span>';
+  globalMotion.innerHTML = motionPaused ? `RESUME MOTION <span aria-hidden="true">${playIcon}</span>` : `PAUSE MOTION <span aria-hidden="true">${pauseIcon}</span>`;
 }
 playButton.addEventListener("click", () => {
   if (motionPaused || !loopRunning) { motionPaused = false; loopRunning = true; } else loopRunning = false;
